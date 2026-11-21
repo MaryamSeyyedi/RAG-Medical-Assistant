@@ -11,8 +11,8 @@ from sentence_transformers import SentenceTransformer
 
 load_dotenv()
 
-DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../dataset/medical_qa_documents_with_id.json")
-GROUND_TRUTH_PATH = os.getenv("GROUND_TRUTH_DATA", "./../dataset/search_ground-truth-data.csv")
+DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../data/medical_qa_documents_with_id.json")
+GROUND_TRUTH_PATH = os.getenv("GROUND_TRUTH_DATA", "./../data/search_ground-truth-data.csv")
 ELASTIC_URL = os.getenv("ELASTIC_URL","http://localhost:9200")
 ELASTICSEARCH_TIMEOUT = 60
 ELASTICSEARCH_INDEX_NAME = os.getenv("ES_INDEX_NAME", "medical-questions")

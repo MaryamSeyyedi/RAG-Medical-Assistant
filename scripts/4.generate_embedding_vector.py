@@ -9,9 +9,9 @@ from sentence_transformers import SentenceTransformer
 
 load_dotenv()
 
-DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../dataset/medical_qa_documents_with_id.json")
+DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../data/medical_qa_documents_with_id.json")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL_NAME", "sentence-transformers/multi-qa-MiniLM-L6-cos-v1")
-OUTPUT_DIR = os.path.dirname(DATA_PATH) or "./../dataset"
+OUTPUT_DIR = os.path.dirname(DATA_PATH) or "./../data"
 
 
 def load_documents(json_path: str):

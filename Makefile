@@ -15,12 +15,22 @@ conda-create:
 	@echo "Conda environment created! Activate with: conda activate $(CONDA_ENV)"
 
 
+check-prerequisites: 
+	@command -v python >/dev/null 2>&1 || { echo -e "Python is not installed"; exit 1; }
+	@command -v conda >/dev/null 2>&1 || { echo -e "Conda is not installed"; exit 1; }
+	@command -v git >/dev/null 2>&1 || { echo -e "Git is not installed"; exit 1; }
+	
+
 conda-install: conda-create
-	@echo "Installing production requirements in conda environment..."
 	$(CONDA) run -n $(CONDA_ENV) pip install --upgrade pip
 	$(CONDA) run -n $(CONDA_ENV) pip install -r requirements.txt
-	@echo "Conda environment ready with production requirements!"
-	
+
+
+setup: 
+	$(MAKE) check-prerequisites
+	$(MAKE) conda-create
+	$(MAKE) conda-install
+
 
 lint:
 	@echo "Running pylint..."

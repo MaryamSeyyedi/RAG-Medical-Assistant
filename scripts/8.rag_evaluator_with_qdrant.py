@@ -16,8 +16,8 @@ import seaborn as sns
 
 load_dotenv()
 
-DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../dataset/medical_qa_documents_with_id.json")
-GROUND_TRUTH_PATH = os.getenv("GROUND_TRUTH_DATA", "./../dataset/search_ground-truth-data.csv")
+DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../data/medical_qa_documents_with_id.json")
+GROUND_TRUTH_PATH = os.getenv("GROUND_TRUTH_DATA", "./../data/search_ground-truth-data.csv")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 QD_COLLECTION_NAME = os.getenv("QDRANT_COLLECTION_NAME", "medical-faq")

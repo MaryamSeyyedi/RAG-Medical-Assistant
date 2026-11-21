@@ -7,7 +7,7 @@ from groq import Groq
 
 load_dotenv()
 
-DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../dataset/medical_qa_documents_with_id.json")
+DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../data/medical_qa_documents_with_id.json")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_MODEL_NAME = os.getenv("GROQ_MODEL_NAME","openai/gpt-oss-20b")
 

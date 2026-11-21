@@ -14,7 +14,7 @@ from sentence_transformers import SentenceTransformer
 
 load_dotenv()
 
-DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../dataset/medical_qa_documents_with_id.json")
+DATA_PATH = os.getenv("DATASET_PATH_JSON", "./../data/medical_qa_documents_with_id.json")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL_NAME = os.getenv("GROQ_MODEL_NAME", "openai/gpt-oss-20b")
 QD_COLLECTION_NAME = os.getenv("QDRANT_COLLECTION_NAME", "medical-faq")
@@ -45,7 +45,7 @@ def load_documents(json_path: str):
 
 def load_or_generate_embeddings(documents):
     
-    vector_file_pickle = f"./../dataset/documents-vectors-{EMBEDDING_MODEL_NAME}.pkl"
+    vector_file_pickle = f"./../data/documents-vectors-{EMBEDDING_MODEL_NAME}.pkl"
     
     if os.path.exists(vector_file_pickle):
         with open(vector_file_pickle, "rb") as file:

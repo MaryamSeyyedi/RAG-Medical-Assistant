@@ -19,8 +19,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 load_dotenv()
 
 
-DATASET_PATH_JSON = os.getenv("DATASET_PATH_JSON", "./../dataset/medical_qa_documents_with_id.json")
-GROUND_TRUTH_CSV = os.getenv("GROUND_TRUTH_PATH", "./../dataset/search_ground-truth-data.csv")
+DATASET_PATH_JSON = os.getenv("DATASET_PATH_JSON", "./../data/medical_qa_documents_with_id.json")
+GROUND_TRUTH_CSV = os.getenv("GROUND_TRUTH_PATH", "./../data/search_ground-truth-data.csv")
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "multi-qa-MiniLM-L6-cos-v1")
 EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIMENSIONALITY", "384"))
 
@@ -30,7 +30,7 @@ HYBRID_COLLECTION = os.getenv("QDRANT_HYBRID_COLLECTION", "medical-faq-sparse-an
 BATCH_SIZE = int(os.getenv("QDRANT_BATCH_SIZE", "200"))
 EMBEDDINGS_PKL = os.getenv(
     "EMBEDDINGS_PKL",
-    f"./../dataset/documents-vectors-{EMBEDDING_MODEL_NAME}.pkl"
+    f"./../data/documents-vectors-{EMBEDDING_MODEL_NAME}.pkl"
 )
 
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
